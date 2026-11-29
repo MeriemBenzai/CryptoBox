@@ -1,0 +1,95 @@
+* { font-family: "$font_ui"; font-size: 13px; color: $text; }
+QToolTip { background: $surface; color: $text; border: 1px solid $border_hi; padding: 4px 8px; }
+#Root, QMainWindow { background: $bg; }
+QScrollArea { border: none; background: transparent; }
+QScrollArea > QWidget > QWidget { background: transparent; }
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: $border_hi; border-radius: 4px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #3B4A63; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }
+QScrollBar::handle:horizontal { background: $border_hi; border-radius: 4px; min-width: 30px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+/* Sidebar */
+#Sidebar { background: $surface_alt; border-right: 1px solid $border; }
+#Brand { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+#Tagline { color: $text_dim; font-size: 11px; }
+#NavButton { text-align: left; padding: 11px 14px; border: none; border-left: 3px solid transparent;
+  border-radius: 8px; background: transparent; color: $text_dim; font-size: 14px; }
+#NavButton:hover { background: rgba(34,211,238,0.06); color: $text; }
+#NavButton:checked { background: rgba(34,211,238,0.10); color: $cyan; border-left: 3px solid $cyan; }
+#NavButton[collapsed="true"] { text-align: center; padding: 11px 0; border-left: none; }
+#CollapseBtn { border: none; background: transparent; color: $text_dim; padding: 8px; border-radius: 8px; }
+#CollapseBtn:hover { background: rgba(255,255,255,0.05); color: $text; }
+#Version { color: $text_dim; font-size: 11px; }
+
+/* Typographie */
+QLabel#PageTitle { font-size: 28px; font-weight: 700; }
+QLabel#PageSubtitle { color: $text_dim; font-size: 14px; }
+QLabel#SectionTitle { color: $text_dim; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+QLabel#FieldLabel { color: $text_dim; font-size: 12px; font-weight: 600; }
+QLabel#Counter { color: $text_dim; font-size: 11px; }
+QLabel#Counter[kind="error"] { color: $error; }
+QLabel#Hint { color: $text_dim; font-size: 12px; }
+QLabel#Hint[kind="ok"] { color: $success; }
+QLabel#Hint[kind="error"] { color: $error; }
+QLabel#Feedback { color: $error; font-size: 12px; }
+QLabel#Placeholder { color: $text_dim; }
+QLabel#Tag { color: $cyan; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  background: rgba(34,211,238,0.10); border: 1px solid rgba(34,211,238,0.35); border-radius: 10px; padding: 4px 12px; }
+QLabel#IconChip { font-size: 22px; color: $cyan; background: rgba(34,211,238,0.10);
+  border: 1px solid rgba(34,211,238,0.30); border-radius: 12px; }
+QLabel#CardTitle { font-size: 17px; font-weight: 700; }
+QLabel#CardText { color: $text_dim; font-size: 13px; }
+QLabel#CardLink { color: $cyan; font-weight: 600; }
+QLabel#KeyChip { color: #0B0F1A; font-weight: 700; font-size: 15px; background: $cyan; border-radius: 8px; padding: 4px 12px;
+  font-family: "$font_mono"; }
+QLabel#MiniKey { color: $text_dim; font-family: "$font_mono"; font-size: 12px; }
+QLabel#Mono { font-family: "$font_mono"; font-size: 12px; color: $text; }
+QLabel#StepNum { color: $cyan; font-weight: 700; background: rgba(34,211,238,0.12); border-radius: 11px; }
+QLabel#StepTitle { font-weight: 600; font-size: 13px; }
+QLabel#StepDetail { font-family: "$font_mono"; font-size: 12px; color: $text_dim; }
+
+/* Champs */
+QPlainTextEdit, QLineEdit { background: $bg; border: 1px solid $border; border-radius: 10px; padding: 10px 12px;
+  font-family: "$font_mono"; font-size: 15px; selection-background-color: rgba(34,211,238,0.35); }
+QPlainTextEdit:focus, QLineEdit:focus { border: 1px solid $cyan; }
+QPlainTextEdit[invalid="true"], QLineEdit[invalid="true"] { border: 1px solid $error; }
+QPlainTextEdit#ResultBox { background: $surface_alt; color: $cyan; font-size: 17px; }
+
+/* Boutons */
+QPushButton[variant="primary"] { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 $cyan, stop:1 $violet);
+  color: #0B0F1A; font-weight: 700; border: none; border-radius: 10px; padding: 11px 24px; }
+QPushButton[variant="primary"]:pressed { padding: 13px 22px 9px 26px; }
+QPushButton[variant="primary"]:disabled { background: $border; color: $text_dim; }
+QPushButton[variant="ghost"] { background: transparent; border: 1px solid $border_hi; border-radius: 10px;
+  padding: 10px 18px; color: $text; }
+QPushButton[variant="ghost"]:hover { border: 1px solid $cyan; color: $cyan; background: rgba(34,211,238,0.06); }
+QPushButton[variant="ghost"]:pressed { background: rgba(34,211,238,0.14); padding: 12px 16px 8px 20px; }
+QPushButton[variant="small"] { background: transparent; border: 1px solid $border_hi; border-radius: 8px;
+  padding: 5px 12px; color: $text_dim; font-size: 12px; }
+QPushButton[variant="small"]:hover { border: 1px solid $cyan; color: $cyan; }
+QPushButton#ExpandBtn { background: transparent; border: none; color: $text_dim; text-align: left; padding: 8px 4px; font-weight: 600; }
+QPushButton#ExpandBtn:hover { color: $cyan; }
+
+/* Bascule de mode */
+#Segmented { background: $bg; border: 1px solid $border; border-radius: 10px; }
+#SegButton { background: transparent; border: none; border-radius: 8px; padding: 8px 16px; color: $text_dim; font-weight: 600; }
+#SegButton:hover { color: $text; }
+#SegButton:checked { background: rgba(34,211,238,0.14); color: $cyan; }
+
+/* Statut et notifications */
+QLabel#StatusBadge { border-radius: 10px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+QLabel#StatusBadge[kind="idle"] { color: $text_dim; background: rgba(148,163,184,0.10); }
+QLabel#StatusBadge[kind="ok"] { color: $success; background: rgba(52,211,153,0.12); }
+QLabel#StatusBadge[kind="error"] { color: $error; background: rgba(248,113,113,0.12); }
+QLabel#StatusBadge[kind="warn"] { color: $warning; background: rgba(251,191,36,0.12); }
+#Toast { background: $surface; border: 1px solid $border_hi; border-left: 3px solid $cyan; border-radius: 10px; }
+#Toast[kind="ok"] { border-left: 3px solid $success; }
+#Toast[kind="error"] { border-left: 3px solid $error; }
+#Toast[kind="warn"] { border-left: 3px solid $warning; }
+#Toast QLabel { background: transparent; }
+#StepItem { background: transparent; }
+#CandidateRow { background: transparent; border-radius: 8px; }
+#CandidateRow:hover { background: rgba(255,255,255,0.04); }
