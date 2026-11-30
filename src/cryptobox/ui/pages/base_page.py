@@ -29,6 +29,8 @@ NARROW = 900
 
 class BasePage(QWidget):
     notify = Signal(str, str)  # (message, type : ok | error | warn | info)
+    message_label = "Message (lettres A–Z, sans espaces)"
+    message_placeholder = "Ex. BONJOUR"
 
     def __init__(self, cipher: Cipher, modes=None, parent=None):
         super().__init__(parent)
@@ -75,7 +77,7 @@ class BasePage(QWidget):
         lay.addWidget(self.toggle)
 
         head = QHBoxLayout()
-        head.addWidget(field_label("Message (lettres A–Z, sans espaces)"))
+        head.addWidget(field_label(self.message_label))
         head.addStretch(1)
         self.counter = QLabel("0 lettre", objectName="Counter")
         self.clean_btn = GlowButton("Nettoyer", "small")
@@ -85,7 +87,7 @@ class BasePage(QWidget):
         head.addSpacing(8)
         head.addWidget(self.clean_btn)
         lay.addLayout(head)
-        self.message_edit = MessageEdit("Ex. BONJOUR")
+        self.message_edit = MessageEdit(self.message_placeholder)
         self.message_edit.setMinimumHeight(110)
         self.message_edit.setMaximumHeight(170)
         self.message_edit.textChanged.connect(self._message_changed)
@@ -157,6 +159,8 @@ class BasePage(QWidget):
     def on_mode_changed(self, mode: str) -> None: ...
     def on_message_changed(self) -> None: ...
     def success_text(self, result: CipherResult, mode: str) -> str: return "Résultat calculé"
+    def invalid_char(self, text: str) -> tuple[int, str] | None: return find_invalid_char(text)
+    def clean(self, text: str) -> str: return clean_text(text)
 
     def execute(self, mode: str, message: str) -> CipherResult:
         key = self.read_key()
@@ -169,7 +173,7 @@ class BasePage(QWidget):
 
     def _message_changed(self) -> None:
         text = self.message_edit.toPlainText()
-        bad = find_invalid_char(text)
+        bad = self.invalid_char(text)
         set_prop(self.message_edit, "invalid", bool(bad))
         n = len(text)
         if bad:
@@ -180,7 +184,7 @@ class BasePage(QWidget):
         self.on_message_changed()
 
     def _clean_message(self) -> None:
-        self.message_edit.setPlainText(clean_text(self.message_edit.toPlainText()))
+        self.message_edit.setPlainText(self.clean(self.message_edit.toPlainText()))
 
     def _set_status(self, kind: str, text: str, detail: str = "") -> None:
         self.badge.set_status(kind, text)

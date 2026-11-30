@@ -8,9 +8,11 @@ from __future__ import annotations
 from .caesar_page import CaesarPage
 from .substitution_page import SubstitutionPage
 from .transposition_page import TranspositionPage
+from .vigenere_page import VigenerePage
 
 PAGES = {
     "caesar": (CaesarPage, "⟳"),
     "substitution": (SubstitutionPage, "⇄"),
     "transposition": (TranspositionPage, "▦"),
+    "vigenere": (VigenerePage, "⚿"),
 }

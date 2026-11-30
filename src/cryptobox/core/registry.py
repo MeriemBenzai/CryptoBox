@@ -5,6 +5,7 @@ from .ciphers.base import Cipher
 from .ciphers.caesar import CaesarCipher
 from .ciphers.substitution import SubstitutionCipher
 from .ciphers.transposition import TranspositionCipher
+from .ciphers.vigenere import VigenereCipher
 
 
 class Registry:
@@ -26,6 +27,6 @@ class Registry:
 
 def default_registry() -> Registry:
     registry = Registry()
-    for cipher in (CaesarCipher(), SubstitutionCipher(), TranspositionCipher()):
+    for cipher in (CaesarCipher(), SubstitutionCipher(), TranspositionCipher(), VigenereCipher()):
         registry.register(cipher)
     return registry
