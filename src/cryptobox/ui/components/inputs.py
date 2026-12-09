@@ -23,13 +23,14 @@ class UpperLineEdit(QLineEdit):
 class MessageEdit(QPlainTextEdit):
     """Zone de message multiligne, mise en majuscules automatique."""
 
-    def __init__(self, placeholder: str = "", parent=None):
+    def __init__(self, placeholder: str = "", uppercase: bool = True, parent=None):
         super().__init__(parent)
         self.setPlaceholderText(placeholder)
         self.setLineWrapMode(QPlainTextEdit.WidgetWidth)
         self.setWordWrapMode(QTextOption.WrapAnywhere)
         self._busy = False
-        self.textChanged.connect(self._upper)
+        if uppercase:
+            self.textChanged.connect(self._upper)
 
     def _upper(self) -> None:
         if self._busy:

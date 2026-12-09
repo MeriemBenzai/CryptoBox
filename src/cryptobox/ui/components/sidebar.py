@@ -24,7 +24,7 @@ class Sidebar(QFrame):
         lay.setContentsMargins(14, 22, 14, 14)
         lay.setSpacing(6)
         self.brand = QLabel(objectName="Brand")
-        self.tagline = QLabel("Cryptographie classique", objectName="Tagline")
+        self.tagline = QLabel("Boîte à outils crypto", objectName="Tagline")
         lay.addWidget(self.brand)
         lay.addWidget(self.tagline)
         lay.addSpacing(22)
@@ -40,7 +40,7 @@ class Sidebar(QFrame):
             self._buttons[slug] = btn
             lay.addWidget(btn)
         lay.addStretch(1)
-        self.version = QLabel("TP 1 · Brique 1", objectName="Version")
+        self.version = QLabel("TP 3 · Brique 3", objectName="Version")
         lay.addWidget(self.version)
         self.toggle_btn = QPushButton("«", objectName="CollapseBtn")
         self.toggle_btn.setCursor(Qt.PointingHandCursor)

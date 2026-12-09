@@ -34,11 +34,11 @@ class DashboardPage(QWidget):
         super().__init__(parent)
         lay = scroll_body(self, (40, 40, 40, 32), 14)
 
-        lay.addWidget(QLabel("TP 1  ·  BRIQUE 1  ·  LE MESSAGE À TROIS COUCHES", objectName="Tag"), 0, Qt.AlignLeft)
+        lay.addWidget(QLabel("TP 3  ·  BRIQUE 3  ·  RSA JOUET ET EMPREINTES SHA-256", objectName="Tag"), 0, Qt.AlignLeft)
         lay.addWidget(GradientLabel("CryptoBox", 58))
         intro = QLabel(
-            "Une boîte à outils de cryptographie classique, entièrement codée à la main. "
-            "Chiffrez, déchiffrez et cassez des messages avec trois algorithmes, "
+            "Une boîte à outils de cryptographie, codée à la main. "
+            "Chiffrez, déchiffrez et cassez des messages, calculez des empreintes, "
             "et regardez chaque transformation se dérouler étape par étape.",
             objectName="PageSubtitle", wordWrap=True)
         intro.setMaximumWidth(720)
@@ -52,18 +52,6 @@ class DashboardPage(QWidget):
         for card in self._cards:
             card.clicked.connect(lambda s=card.slug: self.open_tool.emit(s))
         lay.addLayout(self._grid)
-        lay.addSpacing(10)
-
-        conv = Card()
-        cl = QVBoxLayout(conv)
-        cl.setContentsMargins(22, 18, 22, 18)
-        cl.setSpacing(6)
-        cl.addWidget(section("Conventions"))
-        for line in ("Messages : lettres majuscules A–Z uniquement, sans espaces ni accents.",
-                     "César : C = (M + k) mod 26   ·   Substitution : A → 1re lettre de la clé, B → 2e…",
-                     "Transposition : lignes sous le mot-clé, complétées par des X, colonnes lues dans l'ordre alphabétique."):
-            cl.addWidget(QLabel(line, objectName="Hint", wordWrap=True))
-        lay.addWidget(conv)
         lay.addStretch(1)
         self._cols = 0
         self._reflow()

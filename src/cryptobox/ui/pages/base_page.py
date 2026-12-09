@@ -31,6 +31,7 @@ class BasePage(QWidget):
     notify = Signal(str, str)  # (message, type : ok | error | warn | info)
     message_label = "Message (lettres A–Z, sans espaces)"
     message_placeholder = "Ex. BONJOUR"
+    uppercase = True
 
     def __init__(self, cipher: Cipher, modes=None, parent=None):
         super().__init__(parent)
@@ -77,7 +78,8 @@ class BasePage(QWidget):
         lay.addWidget(self.toggle)
 
         head = QHBoxLayout()
-        head.addWidget(field_label(self.message_label))
+        self.message_title = field_label(self.message_label)
+        head.addWidget(self.message_title)
         head.addStretch(1)
         self.counter = QLabel("0 lettre", objectName="Counter")
         self.clean_btn = GlowButton("Nettoyer", "small")
@@ -87,7 +89,7 @@ class BasePage(QWidget):
         head.addSpacing(8)
         head.addWidget(self.clean_btn)
         lay.addLayout(head)
-        self.message_edit = MessageEdit(self.message_placeholder)
+        self.message_edit = MessageEdit(self.message_placeholder, self.uppercase)
         self.message_edit.setMinimumHeight(110)
         self.message_edit.setMaximumHeight(170)
         self.message_edit.textChanged.connect(self._message_changed)
