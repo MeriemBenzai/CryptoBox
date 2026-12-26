@@ -1,24 +1,40 @@
 # CryptoBox
 
-A cryptographic toolbox designed to explore and implement cybersecurity concepts through secure encryption and decryption mechanisms.
+CryptoBox est une boîte à outils de cryptographie. Elle permet de chiffrer, déchiffrer et casser des messages, de calculer des empreintes SHA-256 et de comparer des empreintes digitales, en montrant chaque étape du calcul.
 
-Boîte à outils de cryptographie classique avec une interface desktop sombre (PySide6).
-**TP 1 · brique 1 : le message à trois couches** — César (avec force brute), substitution, transposition par colonnes.
-**TP 2 · brique 2 : Vigenère** — chiffrer / déchiffrer, et casser la clé (longueur connue ou inconnue).
-**TP 3 · brique 3 : RSA jouet et empreintes SHA-256** — RSA codé à la main (clés, chiffrement, cassage), empreintes de textes et de fichiers, force brute d'un mot de passe.
-Tous les chiffrements sont codés à la main, sans bibliothèque de cryptographie ; seul SHA-256 utilise `hashlib` (bibliothèque standard), comme demandé.
+| Outil | Ce qu'il fait |
+|---|---|
+| **César** | Chiffrer, déchiffrer, casser par force brute |
+| **Substitution** | Remplacer chaque lettre selon une clé de 26 lettres |
+| **Transposition** | Mélanger les lettres par colonnes avec un mot-clé |
+| **Vigenère** | Chiffrer, déchiffrer, retrouver la clé |
+| **RSA jouet** | Fabriquer les clés, chiffrer, déchiffrer, casser un petit `n` |
+| **Empreintes SHA-256** | Hacher un texte ou un fichier, retrouver un mot de passe court |
+| **Empreintes digitales** | Vérifier une trace (1 contre 1) ou l'identifier dans une base (1 contre N) |
+
+Les chiffrements sont codés à la main, sans bibliothèque de cryptographie. Seules exceptions : `hashlib` pour SHA-256 et OpenCV pour comparer les images.
+
+## L'enquête en bref
+
+| | |
+|---|---|
+| **Coupable** | GLYCINE (Team 34) |
+| **Score** | 0,890 pour un seuil de 0,60 |
+| **Code** | `BOUREK` |
+| **Piège rencontré** | Le faux jumeau : HETRE (Team 47), score 0,431 |
+
+Détails : [L'enquête](#lenquête).
+
+## Sommaire
+
+1. [Installation](#installation)
+2. [Architecture](#architecture)
+3. [Les méthodes](#les-méthodes)
+4. [L'enquête](#lenquête)
 
 ## Installation
 
-Python 3.9 ou plus récent (3.10+ recommandé : les dernières versions de PySide6 l'exigent).
-
-Windows (PowerShell) :
-
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
+Il faut Python 3.9 ou plus récent.
 
 macOS / Linux :
 
@@ -26,115 +42,155 @@ macOS / Linux :
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-## Lancement
-
-```bash
 python main.py
 ```
 
-## Utilisation
+Windows (PowerShell) :
 
-Chaque outil a sa page (sidebar à gauche, ou cartes du dashboard) :
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
 
-1. Saisir le message (lettres A–Z, sans espaces ni accents ; le bouton **Nettoyer** convertit un texte libre).
-2. Saisir la clé, choisir **Chiffrer** / **Déchiffrer**, puis **Lancer** (ou `Ctrl + Entrée`).
-3. **Copier** le résultat en un clic, **Effacer** pour tout réinitialiser, consulter les **Étapes**.
-
-- **César** : mode **Force brute** → les 25 clés sont testées et notées (fréquences et bigrammes du français) ; seule la meilleure candidate est affichée avec sa clé `k`. Les 24 autres sont dans un panneau repliable (clic sur une ligne = copier).
-- **Substitution** : validation de la clé en direct (lettres manquantes / en double), bouton **Aléatoire**, table de correspondance surlignée.
-- **Transposition** : grille animée (écriture, rangs alphabétiques, lecture) ; **Rejouer** / **Passer à la fin**.
-- **RSA jouet** : le message est un mot (`BSD`) ou des nombres séparés par des espaces (`1 2 27`).
-  - **Chiffrer** : saisir p, q, e → n, φ et d sont calculés (dans les **Étapes**) et chaque lettre/nombre est chiffré.
-  - **Déchiffrer** : saisir la clé privée (n, d) et la suite de nombres → le mot.
-  - **Casser** : saisir seulement la clé publique (n, e) → p, q et d sont retrouvés et le message est déchiffré.
-- **Empreintes SHA-256** : le texte est haché exactement tel quel (pas de mise en majuscules ; le texte vide est accepté).
-  - **Fichiers** (en bas de page) : choisir un fichier A pour obtenir son empreinte, puis un fichier B → **Identiques** ou **Modifiés**.
-  - **Retrouver le mot de passe** : coller l'empreinte d'un mot de 4 lettres majuscules → l'outil essaie AAAA … ZZZZ.
-- **Vigenère** : le message est un texte libre (espaces, chiffres et ponctuation conservés). Mode **Casser** : coller le chiffré, choisir la longueur de clé L (ou **Inconnue**), **Lancer** → la clé apparaît dans le badge, le texte déchiffré dans le résultat, et les **Étapes** détaillent chaque colonne.
-
-## Conventions
-
-- Messages : majuscules A–Z uniquement. César : `C = (M + k) mod 26`.
-- Substitution : A → 1re lettre de la clé, B → 2e, etc.
-- Vigenère : `C = (M + K) mod 26`, `M = (C − K) mod 26` (A = 0 … Z = 25). Texte mis en majuscules et sans accents (`Clé à l'école` → `CLE A L'ECOLE`) ; espaces, chiffres et ponctuation recopiés ; la clé n'avance que sur les lettres. Exemples : clé `CLE` : `ATTAQUE A L'AUBE` → `CEXCBYG L P'CFFG` ; clé `TP` : `LA CLE, 14H` → `EP VAX, 14W`.
-- Transposition : message écrit en lignes sous le mot-clé, dernière ligne complétée par des `X`, colonnes lues de haut en bas dans l'ordre alphabétique (lettres répétées : la plus à gauche d'abord).
-
-## Le casseur de Vigenère
-
-Code : `core/analysis/vigenere_breaker.py` (pur Python, sans bibliothèque).
-
-**Longueur L connue** (`break_with_length`)
-
-1. On ne garde que les lettres du chiffré (`letters_only`).
-2. On découpe en L colonnes : `colonne i = lettres[i::L]` (lettres 1, 1+L, 1+2L…).
-3. Toutes les lettres d'une colonne ont été chiffrées avec la même lettre de clé : chaque colonne est donc un simple César. Sa lettre la plus fréquente est (très probablement) un E chiffré.
-4. Décalage = cette lettre − E, modulo 26 → la lettre de clé est la lettre de rang décalage.
-5. On assemble les L lettres et on déchiffre avec le module de la partie A pour vérifier.
-
-Contrôle : pour chaque colonne on calcule aussi le décalage qui minimise le χ² par rapport aux fréquences du français. Si les deux méthodes divergent, l'outil l'indique (une colonne courte peut avoir un pic trompeur sur A ou S).
-
-**Longueur inconnue** (`break_unknown_length`, bonus)
-
-On casse avec chaque L de 2 à 10, puis on note la lisibilité du texte obtenu (fréquences des lettres et bigrammes du français, `scoring.py`). La bonne longueur et ses multiples donnent du français, les autres du charabia : on retient la plus petite L dont le score atteint le meilleur. L'indice de coïncidence moyen des colonnes est affiché en complément (≈ 0,078 en français, ≈ 0,038 au hasard).
-
-## RSA jouet
-
-Code : `core/ciphers/rsa.py`, sans `pow(m, e, n)` ni bibliothèque.
-
-1. **Clés** (`make_keys`) : `n = p × q`, `φ = (p − 1) × (q − 1)`, vérification `n > 25`.
-2. **Vérifier e** (`is_valid_e`) : aucun nombre k de 2 à e ne doit diviser à la fois e et φ.
-3. **Trouver d** (`find_d`) : on essaie d = 1, 2, 3… jusqu'à `(e × d) mod φ = 1`.
-4. **Puissance modulaire** (`power_mod`) : `r = 1`, puis e fois `r = (r × m) mod n`.
-5. **Chiffrer** : `c = power_mod(m, e, n)` ; **déchiffrer** : `m = power_mod(c, d, n)`. Chaque lettre (A = 0 … Z = 25) est traitée seule : `BSD` → `1 18 3` → `1 2 27`.
-6. **Casser** (`factor`, `crack`) : on essaie les diviseurs k = 2, 3, 4… de n ; le premier donne p, et q = n / p. On recalcule φ et d, puis on déchiffre.
-
-Exemples vérifiés : p = 5, q = 11, e = 3 → n = 55, φ = 40, d = 27 ; 9 → 14 ; `BSD` → `1 2 27` ; p = 61, q = 53, e = 17 → n = 3233, d = 2753, 65 → 2790.
-
-## Empreintes SHA-256
-
-Code : `core/ciphers/sha256.py`, avec `hashlib`.
-
-- **Texte** (`hash_text`) : `hashlib.sha256(texte.encode("utf-8")).hexdigest()`.
-- **Fichier** (`hash_file`) : le fichier est lu en binaire par blocs de 64 Ko, chaque bloc alimente la même empreinte.
-- **Comparer** : deux fichiers sont identiques si leurs empreintes sont égales ; un seul octet modifié change toute l'empreinte.
-- **Mot de passe** (`find_password`) : `itertools.product` énumère les 26⁴ = 456 976 mots AAAA … ZZZZ ; on hache chacun et on garde celui dont l'empreinte est la cible (moins d'une seconde).
-
-Exemples vérifiés : `abc` → `ba7816bf…f20015ad` ; texte vide → `e3b0c442…7852b855` ; `BSD` → `49d9777d…3f266d93`.
+Dans l'application : choisir un outil dans le menu, remplir les champs, puis cliquer sur **Lancer** (ou `Ctrl + Entrée`). Le détail du calcul s'affiche dans **Étapes**.
 
 ## Architecture
 
 ```
-src/cryptobox/
-├── core/            # logique pure, AUCUNE dépendance à Qt
-│   ├── ciphers/     # base.py, caesar.py, substitution.py, transposition.py, vigenere.py, rsa.py, sha256.py
-│   ├── analysis/    # scoring de lisibilité, force brute César, casseur Vigenère
-│   ├── validation.py, errors.py, models.py, alphabet.py, registry.py
-└── ui/
-    ├── theme/       # palette, polices, style.qss
-    ├── animations/  # fondus, transition de pages, machine à écrire
-    ├── components/  # cartes, boutons, sidebar, toast, grille, table…
-    └── pages/       # une page par outil (héritent de base_page.py)
+CryptoBox/
+├── main.py                # lance l'application
+├── requirements.txt       # PySide6 et OpenCV
+├── enquete/               # les 49 empreintes, une image par clé (GLYCINE.png…)
+├── docs/                  # images de ce README
+└── src/cryptobox/
+    ├── core/              # les calculs, sans interface
+    │   ├── ciphers/       # un fichier par outil
+    │   ├── analysis/      # force brute César, casseur de Vigenère, score de lisibilité
+    │   └── registry.py    # liste des outils
+    └── ui/                # l'interface
+        ├── pages/         # une page par outil
+        ├── components/    # boutons, cartes, menu…
+        ├── animations/
+        └── theme/         # couleurs et polices
 ```
 
-## Ajouter un algorithme (TP suivants)
+## Les méthodes
 
-1. `core/ciphers/mon_algo.py` : classe héritant de `Cipher`.
-2. L'enregistrer dans `core/registry.py`.
-3. `ui/pages/mon_algo_page.py` (hériter de `BasePage`, surcharger `build_inputs` en y créant `self.key_edit` ; `read_key` n'est à surcharger que pour une clé non textuelle). Les aides communes (`section`, `field_label`, `scroll_body`, `set_prop`) sont dans `ui/utils.py`.
-4. Ajouter une ligne dans `ui/pages/__init__.py` (`PAGES`) : sidebar et dashboard se mettent à jour seuls.
+Partout, A = 0, B = 1 … Z = 25.
 
-## Polices (optionnel)
+### César
 
-Déposer `Inter` et `JetBrains Mono` (`.ttf`) dans `src/cryptobox/ui/theme/fonts/` ; sinon Segoe UI / Consolas sont utilisées.
+- Chaque lettre est décalée de `k` : `C = (M + k) mod 26`.
+- **Casser** : on essaie les 25 clés et on garde le texte qui ressemble le plus à du français.
 
-## Utiliser le noyau sans interface
+### Substitution
 
-```python
-from cryptobox.core.ciphers.caesar import CaesarCipher
-print(CaesarCipher().encrypt("BONJOUR", 3).text)   # ERQMRXU
+- Chaque lettre est remplacée par celle de même rang dans une clé de 26 lettres différentes.
+- Il y a 26! clés possibles, mais les fréquences des lettres restent visibles.
 
-from cryptobox.core.ciphers.rsa import RsaCipher
-print(RsaCipher().decrypt("1 2 27", ("55", "27")).text)   # BSD
+### Transposition
+
+- On écrit le message en lignes sous un mot-clé (on complète avec des `X`), puis on lit les colonnes dans l'ordre alphabétique du mot-clé.
+- Les lettres ne changent pas, seule leur place change.
+
+### Vigenère
+
+- Un César dont le décalage change à chaque lettre selon la clé : `C = (M + K) mod 26` et `M = (C − K) mod 26`.
+- Espaces, chiffres et ponctuation sont recopiés, et la clé n'avance que sur les lettres.
+- **Casser** : on découpe le texte en `L` colonnes (`L` = longueur de la clé). Chaque colonne est un César, et sa lettre la plus fréquente est sans doute un E : décalage = lettre − E. Si `L` est inconnue, on essaie de 2 à 10 et on garde le texte le plus lisible.
+
+### RSA jouet
+
+- **Clés** : `n = p × q`, `φ = (p − 1)(q − 1)`, puis `d` tel que `(e × d) mod φ = 1`.
+- **Chiffrer** : `c = m^e mod n`. **Déchiffrer** : `m = c^d mod n`.
+- **Casser** : on factorise `n` pour retrouver `p`, `q`, puis `d`. C'est possible ici car `n` est petit.
+
+### Empreintes SHA-256
+
+- Un texte ou un fichier donne une empreinte de 64 caractères hexadécimaux. Un seul octet modifié change toute l'empreinte.
+- **Retrouver un mot de passe** : on hache les 26⁴ = 456 976 mots de `AAAA` à `ZZZZ` jusqu'à trouver la bonne empreinte.
+
+### Empreintes digitales
+
+- **Score** : on tourne la trace de −60° à 60° par pas de 3°. À chaque angle, on fait glisser son centre sur l'empreinte et on mesure la ressemblance. On garde le meilleur résultat (1 = identique).
+- **Vérifier (1 contre 1)** : si le score dépasse le seuil, c'est le même doigt.
+- **Identifier (1 contre N)** : on compare la trace à toute la base. Le meilleur score désigne le coupable s'il dépasse le seuil, sinon la réponse est `INCONNU`.
+- **Seuil** : réglable, 0,60 par défaut. Trop bas, on accuse un innocent (fausse acceptation) ; trop haut, on rate le coupable (faux rejet).
+
+## L'enquête
+
+Une trace de doigt a été relevée sur une clé USB. Il faut trouver à qui elle appartient, puis déchiffrer le message avec la clé du coupable.
+
+### 1. Comparer la trace
+
+Code : [fingerprint.py](src/cryptobox/core/ciphers/fingerprint.py). La trace est comparée aux 49 empreintes, avec un **seuil de 0,60**.
+
+| Rang | Empreinte | Score | Rang | Empreinte | Score | Rang | Empreinte | Score |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **GLYCINE** | **0,890** | 18 | CORIANDRE | 0,323 | 35 | AMANDE | 0,238 |
+| 2 | PIVOINE | 0,505 | 19 | NOYER | 0,312 | 36 | ORANGER | 0,236 |
+| 3 | CYPRES | 0,464 | 20 | CITRON | 0,308 | 37 | EBENE | 0,225 |
+| 4 | TULIPE | 0,453 | 21 | BASILIC | 0,305 | 38 | ACACIA | 0,225 |
+| 5 | MELEZE | 0,443 | 22 | PIMENT | 0,302 | 39 | OLIVIER | 0,223 |
+| 6 | CUMIN | 0,436 | 23 | FIGUIER | 0,301 | 40 | FUSAIN | 0,220 |
+| 7 | HETRE | 0,431 | 24 | JASMIN | 0,286 | 41 | LAVANDE | 0,219 |
+| 8 | BAMBOU | 0,410 | 25 | CERISIER | 0,285 | 42 | NOISETTE | 0,215 |
+| 9 | BOULEAU | 0,405 | 26 | VANILLE | 0,284 | 43 | CANNELLE | 0,212 |
+| 10 | MIMOSA | 0,396 | 27 | MUSCADE | 0,267 | 44 | COTON | 0,205 |
+| 11 | TILLEUL | 0,394 | 28 | ANIS | 0,263 | 45 | TAMARIN | 0,198 |
+| 12 | ROMARIN | 0,392 | 29 | SAFRAN | 0,262 | 46 | PLATANE | 0,197 |
+| 13 | PEUPLIER | 0,385 | 30 | ORCHIDEE | 0,253 | 47 | PECHER | 0,190 |
+| 14 | GINGEMBRE | 0,368 | 31 | MYRTILLE | 0,250 | 48 | SAPIN | 0,181 |
+| 15 | POIVRIER | 0,360 | 32 | ERABLE | 0,247 | 49 | MENTHE | 0,175 |
+| 16 | LILAS | 0,358 | 33 | SEQUOIA | 0,244 |  | |  |
+| 17 | FRAMBOISE | 0,358 | 34 | CHENE | 0,242 |  | |  |
+
+Seule **GLYCINE** (Team 34) dépasse le seuil, avec 0,890. La deuxième, PIVOINE, est loin derrière avec 0,505.
+
+### 2. Le piège : le faux jumeau
+
+![GLYCINE à gauche, HETRE à droite](docs/faux_jumeau.png)
+
+À l'œil, HETRE (Team 47, à droite) ressemble beaucoup à GLYCINE (Team 34, à gauche) : même boucle, même centre, même triangle en bas à droite. On pourrait donc accuser la mauvaise personne.
+
+La forme générale ne suffit pas : ce sont les détails des lignes (arrêts, bifurcations, espacement) qui rendent un doigt unique. Le score compare ces détails, et HETRE n'obtient que **0,431**, sous le seuil. Il est écarté.
+
+Ce n'est pas non plus un faux doigt : dans ce cas, aucun score n'aurait dépassé 0,60.
+
+### 3. Déchiffrer le message
+
+Code : [vigenere.py](src/cryptobox/core/ciphers/vigenere.py). La clé est celle du coupable : `GLYCINE`.
+
 ```
+BZSU IIIF EMWZAI RL RTIPI JP 45 BGOEIY AMWZ
+EMKY : JG AHNKE L'GAG TGD JC. TR GUOC GAG
+FUFPGS.
+```
+
+devient :
+
+```
+VOUS AVEZ TOURNE LA TRACE DE 45 DEGRES POUR
+RIEN : LE SUJET N'EST PAS LA. LE CODE EST
+BOUREK.
+```
+
+Le texte est lisible, ce qui confirme la clé et le coupable. **Le code est `BOUREK`.**
+
+### 4. Bonus : où la trace a été prise
+
+| Trace | Empreinte du coupable |
+|---|---|
+| ![Trace](docs/trace.png) | ![Empreinte annotée](docs/coupable_annote.png) |
+
+- **Vert** : l'emplacement de toute la trace, retrouvée avec une rotation de −18°.
+- **Rouge** : le centre de la trace, seule partie utilisée pour le score.
+
+La trace vient du haut du doigt, autour du centre de la boucle.
+
+### Refaire l'enquête
+
+1. **Empreintes digitales → Identifier** : choisir `docs/trace.png`, puis **Lancer**.
+2. **Vigenère → Déchiffrer** : coller le message avec la clé `GLYCINE`.

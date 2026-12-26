@@ -34,7 +34,6 @@ class DashboardPage(QWidget):
         super().__init__(parent)
         lay = scroll_body(self, (40, 40, 40, 32), 14)
 
-        lay.addWidget(QLabel("TP 3  ·  BRIQUE 3  ·  RSA JOUET ET EMPREINTES SHA-256", objectName="Tag"), 0, Qt.AlignLeft)
         lay.addWidget(GradientLabel("CryptoBox", 58))
         intro = QLabel(
             "Une boîte à outils de cryptographie, codée à la main. "

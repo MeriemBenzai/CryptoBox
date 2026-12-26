@@ -40,8 +40,6 @@ class Sidebar(QFrame):
             self._buttons[slug] = btn
             lay.addWidget(btn)
         lay.addStretch(1)
-        self.version = QLabel("TP 3 · Brique 3", objectName="Version")
-        lay.addWidget(self.version)
         self.toggle_btn = QPushButton("«", objectName="CollapseBtn")
         self.toggle_btn.setCursor(Qt.PointingHandCursor)
         self.toggle_btn.setToolTip("Réduire / agrandir la barre latérale")
@@ -85,5 +83,4 @@ class Sidebar(QFrame):
         accent = f"<span style='color:{COLORS['cyan']}'>{'B' if c else 'Box'}</span>"
         self.brand.setText(("C" if c else "Crypto") + accent)
         self.tagline.setVisible(not c)
-        self.version.setVisible(not c)
         self.toggle_btn.setText("»" if c else "«")

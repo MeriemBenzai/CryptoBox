@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .ciphers.base import Cipher
 from .ciphers.caesar import CaesarCipher
+from .ciphers.fingerprint import FingerprintCipher
 from .ciphers.rsa import RsaCipher
 from .ciphers.sha256 import Sha256Cipher
 from .ciphers.substitution import SubstitutionCipher
@@ -30,6 +31,6 @@ class Registry:
 def default_registry() -> Registry:
     registry = Registry()
     for cipher in (CaesarCipher(), SubstitutionCipher(), TranspositionCipher(), VigenereCipher(),
-                   RsaCipher(), Sha256Cipher()):
+                   RsaCipher(), Sha256Cipher(), FingerprintCipher()):
         registry.register(cipher)
     return registry
